@@ -3,8 +3,13 @@
 ## Tensorboard Plugin
 ## DeepVisualInsight Visualization
 1. visualize training and testing samples in 2D space
+> - Projection function
 2. visualize boundary of a classification network
+> - Definition of "boundary"
+> - Projection function
+> - Inverse function
 3. animation of the training process
+> - "Stable" Dimension Reduction, temporal preservence
 4. pinpoint a training sample and get detailed information such as label and raw image.
 5. propose new informative samples to revise the decision boundary
 6. research can manually label the similarity between specific training samples 

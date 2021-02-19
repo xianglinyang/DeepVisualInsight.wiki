@@ -20,6 +20,8 @@
 5. highlight the original image of the selected point
 > - original code already supported
 
+6. load tensordata, metadata, sprite data to frontend
+> - already supported. Will write guide on how to do it
 
 ## DeepVisualInsight Visualization
 1. visualize training and testing samples in 2D space

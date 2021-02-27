@@ -1,5 +1,5 @@
 # Usage Instructions
-Our design includes three parts, which are Tensorboard frontend(frontend), middle layer server(server) and MMS backend(backend). You are free to run each part on different positions, as long as the machines that runing frontend and server are in the same Local Area Network. This user guide will show how to run it locally. For fronend part, due to the technical issues of the original implementation of Tensorboard, we now only support it to be run on Linux or MacOS operation system.
+Our design includes three parts, which are Tensorboard frontend(frontend), middle layer server(server), and MMS backend(backend). You are free to run each part in different positions, as long as the machines that running frontend and server are in the same Local Area Network. This user guide will show how to run it locally. For the frontend part, due to the technical issues of the original implementation of Tensorboard, we now only support it to be run on Linux or macOS operating system.
 
 ## Environment requirement
 ### Frontend
@@ -9,7 +9,7 @@ flask 1.1.2
 ### Backend
 Please check [`deepvisualinsight/requirement.txt`](https://github.com/xianglinyang/DeepVisualInsight/tree/main/deepvisualinsight)
 
-## Prepare data for visualize
+## Prepare data for visualizing
 This step is optional, as we have already put demo-version files under `server/data`. To prepare the data, please run it on Machine250. If you would like to launch the server on a PC other than Machine250, please copy the files under `server/data`.
 1. run `python prepare_data.py`
 
@@ -22,12 +22,22 @@ On the machine you would like to launch the server, please check your local IP a
 On Windows OS, you may need to close the firewall.
 1. run `cd server`
 2. run `python server.py`<br />
-To check if your server works normally, you may use another machine(e.g your phone) that connects to the same Local Area Network, then try to visit `http://xxx.xxx.xxx.xxx:5000/` where `xxx.xxx.xxx.xxx` is your local IP address. If success, you can see a message `Index Page`
+To check if your server works normally, you may use another machine(e.g your phone) that connects to the same Local Area Network, then try to open `http://xxx.xxx.xxx.xxx:5000/` where `xxx.xxx.xxx.xxx` is your local IP address. If successful, you can see a message `Index Page`
 
 ## Launch the frontend
 1. run `cd tensorboard`
-2. run `bazel run tensorboard/plugins/projector/vz_projector:standalone`. You may take serveral minutes in the first time.
-3. Open `http://localhost:6006/index.html`. If success, you may see a page like this.
+2. run `bazel run tensorboard/plugins/projector/vz_projector:standalone`. You may take several minutes for the first time.
+3. Open `http://localhost:6006/standalone.html`.
+4. Load the metadata: [`frontend_data/metadata.csv`](https://github.com/xianglinyang/DeepVisualInsight/blob/main/frontend_data/metadata.csv). You may first click the load button, and then choose the file.<br />
+![load metadata1](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/load_metadata1.jpg)<br />
+![load metadata2](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/load_metadata2.jpg)
+5.Click on the display button(temporally using the current T-SNE button)<br />
+![display button](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/demo_button.jpg)<br />
+The result may take few seconds(likely 10-15s) to render. Before you get the result, you may change the color map and change the display space to 2D.<br />
+![switch color map](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_color_map.jpg)<br />
+![swith to 2D](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_to_2D.jpg)<br />
+Now you can enjoy DeepVisualInsight :)
+
 ## Hyperparameters
 The following hyperparameters control the result of our tools.
 | Variable               | Meaning           |

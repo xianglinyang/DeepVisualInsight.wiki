@@ -38,6 +38,10 @@ The result may take few seconds(likely 10-15s) to render. Before you get the res
 ![swith to 2D](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_to_2D.jpg)<br />
 Now you can enjoy DeepVisualInsight :)
 
+### check the raw image of a point
+
+To check the raw image of the point, you may open `http://localhost:6006/standalone.html?config=https://gist.githubusercontent.com/hzf1174/3a7e85af7d09ebdfafac3d4d3ba5e71f/raw/9c0d030ae767089129168041fc6dc1c277753819/config.json` instead
+
 ## Hyperparameters
 The following hyperparameters control the result of our tools.
 | Variable               | Meaning           |

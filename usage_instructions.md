@@ -31,7 +31,7 @@ This step is optional, as we have already put demo-version files under `server/d
 ## Check your local IP address
 On the machine you would like to launch the server, please check your local IP address. You may refer to [here](https://www.avg.com/en/signal/find-ip-address) for help. Then, please change the IP address in these two lines to your own local IP address:
 ```diff
-- Lin Yun: the IP address need to be put into a configuration file, but hardcoded in a python file.
+- Lin Yun: the IP address need to be put into a configuration file, but hardcoded in a python file. In addition, the default address can be 127.0.0.1. Thus, we can assume that the client and the server are on the same machine.
 ```
 1. `server/server.py` [line 59](https://github.com/xianglinyang/DeepVisualInsight/blob/main/server/server.py), original line: `app.run(host="192.168.10.115")`
 

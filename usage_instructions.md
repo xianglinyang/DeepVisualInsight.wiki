@@ -62,7 +62,7 @@ Now you can enjoy DeepVisualInsight :)
 
 ### check the raw image of a point
 
-To check the raw image of the point, you may open `http://localhost:6006/standalone.html?config=https://gist.githubusercontent.com/hzf1174/3a7e85af7d09ebdfafac3d4d3ba5e71f/raw/9c0d030ae767089129168041fc6dc1c277753819/config.json` instead. No need to load metadata if you use this approach.
+To check the raw image of the point, you may open `http://localhost:6006/standalone.html?config=https://gist.githubusercontent.com/hzf1174/3a7e85af7d09ebdfafac3d4d3ba5e71f/raw/b9e02fdd8a55338adf701149646fa786d314bbd5/config.json` instead. No need to load metadata if you use this approach.
 
 ## Hyperparameters
 The following hyperparameters control the result of our tools.

@@ -1,5 +1,5 @@
 # DeepVisualInsight - Classification debugging tool
-*This is an implementation of DeepVisualInsight framework, which is a visualization debugging tool for classification neural network.*
+*This is an implementation of DeepVisualInsight framework, which is a visualization debugging tool for neural network.*
 ## Requirements
 Requirements to run DeepVisualInsight are in ```requirements.txt'''. Please run:
 ```

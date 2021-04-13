@@ -13,7 +13,7 @@ Our design includes three parts, which are Tensorboard frontend (frontend), midd
 ```
 ## Visualization Model Trainer
 ```diff
-- Lin Yun: leave a source code scope
+- Lin Yun: leave a source code scope, specify implicit file structure (visualizaiton model, subject model, etc.)
 ```
 
 ## Environment requirement

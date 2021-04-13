@@ -3,8 +3,17 @@ Our design includes three parts, which are Tensorboard frontend (frontend), midd
 
 ![Tool Design](https://github.com/xianglinyang/DeepVisualInsight/blob/main/doc/design.jpg)
 
+## Visualization Front
 ```diff
-- Lin Yun: we need to have an overview picture here.
+- Lin Yun: leave a source code scope
+```
+## MMS
+```diff
+- Lin Yun: leave a source code scope
+```
+## Visualization Model Trainer
+```diff
+- Lin Yun: leave a source code scope
 ```
 
 ## Environment requirement

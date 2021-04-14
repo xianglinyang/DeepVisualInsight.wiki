@@ -16,8 +16,40 @@ Our design includes three parts, which are Tensorboard frontend (frontend), midd
 - Lin Yun: leave a source code scope
 ```
 ## Visualization Model Trainer
-```diff
-- Lin Yun: leave a source code scope, specify implicit file structure (visualizaiton model, subject model, etc.)
+```python
+# generate border points and get the high dimensional embeddings of all data
+mms.data_preprocessing()
+# train visualization model and save them in the predefine directory
+mms.visualization_for_all()
+```
+## Data Directory
+```
+data(input path)
+│   index.json(optional, for nosiy model)
+│   new_labels.json(optional, for nosiy model) 
+│   old_labels.json(optional, for nosiy model)
+|
+└───Model
+│   │   model.py
+│   │
+│   └───Epoch_1
+│       │   index.json
+│       │   subject_model.pth
+|       |   (train_data.npy)
+|       |   (test_data.npy)
+|       |   (border_centers.npy)
+|       |   (encoder)
+|       |   (decoder)
+│   └───Epoch_2
+|       |   ...
+│   
+└───Training_data
+|   │   training_dataset_data.pth
+|   │   training_dataset_label.pth
+│   
+└───Testing_data
+    │   testing_dataset_data.pth
+    │   testing_dataset_label.pth
 ```
 
 ## Environment requirement

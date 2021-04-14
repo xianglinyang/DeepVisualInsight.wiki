@@ -8,8 +8,13 @@ Our design includes three parts, which are Tensorboard frontend (frontend), midd
 - Lin Yun: leave a source code scope
 ```
 ## MMS
-```diff
-- Lin Yun: leave a source code scope
+```python
+# init
+mms = MMS(content_path, model_structure, epoch_start, epoch_end, period, repr_num, class_num, classes, low_dims=2,
+                 cmap="tab10", resolution=100, neurons=None, temporal=False, transfer_learning=True, batch_size=1000,
+                 verbose=1, split=-1, advance_border_gen=False, attack_device="cpu")
+# get the encoder for the i-th epoch
+encoder = mms.get_proj_model(epoch_id)
 ```
 ### query parser
 ```diff

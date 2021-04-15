@@ -99,21 +99,23 @@ To check if your server works normally, you may use another machine(e.g your pho
 ## Launch the frontend
 1. run `cd tensorboard`
 2. run `bazel run tensorboard/plugins/projector/vz_projector:standalone`. You may take several minutes for the first time.
-3. Open `http://localhost:6006/standalone.html`.
-4. Load the metadata: [`frontend_data/metadata.csv`](https://github.com/xianglinyang/DeepVisualInsight/blob/main/frontend_data/metadata.csv). You may first click the load button, and then choose the file.<br />
-![load metadata1](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/load_metadata1.jpg)<br />
-![load metadata2](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/load_metadata2.jpg)
-5.Click on the display button(temporally using the current T-SNE button)<br />
-![display button](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/demo_button.jpg)<br />
-The result may take few seconds(likely 10-15s) to render. Before you get the result, you may change the color map and change the display space to 2D.<br />
+3. Open `http://localhost:6006/standalone.html?config=https://gist.githubusercontent.com/hzf1174/3a7e85af7d09ebdfafac3d4d3ba5e71f/raw/5bed5b244117fe2df1b82865deaf68423742cafa/config.json`.
+4. May wait few seconds for computing PCA. Then switch to DVI mode.
+5. Input `Model Path` and `Visualization Data Path`. If you want to do online computation, please also switch the `Cache` button to yes and input `resolution`. Then click on Next button. Change may wait for few second (or few minutes if you use online computation) for server side to retreive information. Then, you can see the visualization of the first iteration!
 ![switch color map](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_color_map.jpg)<br />
-![swith to 2D](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_to_2D.jpg)<br />
 Now you can enjoy DeepVisualInsight :)
 
-### check the raw image of a point
-
-To check the raw image of the point, you may open `http://localhost:6006/standalone.html?config=https://gist.githubusercontent.com/hzf1174/3a7e85af7d09ebdfafac3d4d3ba5e71f/raw/5bed5b244117fe2df1b82865deaf68423742cafa/config.json` instead. No need to load metadata if you use this approach.
-
+## Filtering
+We support keywords below. If you input multiple keywords, they are considered to be combined by an `and` operation.
+* label: (support multi choice)
+* prediction: (support multi choice)
+* is_training: true/false
+* is_correct_prediction: true/false
+* new_selection: true/false
+* is_noisy: true/false
+* active_learning: true => (training or new selection)
+* noisy_type: original/flipped/others
+* original_or_flipped: true => (original or flipped noisy data)
 ## Hyperparameters
 The following hyperparameters control the result of our tools.
 | Variable               | Meaning           |

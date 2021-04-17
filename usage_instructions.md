@@ -15,6 +15,18 @@ mms = MMS(content_path, model_structure, epoch_start, epoch_end, period, repr_nu
                  verbose=1, split=-1, advance_border_gen=False, attack_device="cpu")
 # get the encoder for the i-th epoch
 encoder = mms.get_proj_model(epoch_id)
+# get the decoder for the i-th epoch
+decoder = mms.get_inv_model(epoch_id)
+
+# batch project data to low dim space
+'''
+batch project data to 2D space
+    :param data: numpy.ndarray
+    :param epoch_id:
+    :return: embedding numpy.ndarray
+'''
+embedding = batch_project(data, epoch_id)
+
 ```
 ### query parser
 ```diff

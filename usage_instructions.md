@@ -61,11 +61,47 @@ border_repr = mms.get_epoch_border_centers(epoch_id)
 ### Evaluation Functions
 ```python
 '''project'''
+# nn preserving property
+val = mms.proj_nn_perseverance_knn_train(epoch_id, n_neighbors=15)
+val = mms.proj_nn_perseverance_knn_test(epoch_id, n_neighbors=15)
+
+# boundary preserving property
+val = mms.proj_boundary_perseverance_knn_train(epoch_id, n_neighbors=15)
+val = mms.proj_boundary_perseverance_knn_test(epoch_id, n_neighbors=15)
+
+# temporal preserving property
+val = mms.proj_boundary_perseverance_knn_train(epoch_id, n_neighbors=15)
+val = mms.proj_boundary_perseverance_knn_test(epoch_id, n_neighbors=15)
+
 '''inverse'''
+# prediction accuracy
+val = mms.inv_accu_train(epoch_id)
+val = mms.inv_accu_test(epoch_id)
+
+# confidence difference
+val = mms.inv_conf_diff_train(epoch_id)
+val = mms.inv_conf_diff_test(epoch_id)
+
+# mse
+val = mms.inv_dist_train(epoch_id)
+val = mms.inv_dist_test(epoch_id)
+
+# single instance
+pred, conf_diff = point_inv_preserve(epoch_id, data)
+
 '''subject model'''
+accu = mms.training_accu(epoch_id)
+accu = mms.testing_accu(epoch_id)
 ```
 ### Case Studies Related
 ```python
+'''active learning'''
+idxs = mms.get_new_index(epoch_id)
+idxs = mms.get_epoch_index(epoch_id)
+
+'''noise data(mislabelled)'''
+idxs = mms.noisy_data_index()
+labels = mms.get_original_labels()
 ```
 ### Viualization 
 ```python

@@ -92,14 +92,8 @@ This step is optional, as we have already put demo-version files under `server/d
 ```
 
 ## Check your local IP address
-On the machine you would like to launch the server, please check your local IP address. You may refer to [here](https://www.avg.com/en/signal/find-ip-address) for help. Then, please change the IP address in these two lines to your own local IP address:
-```diff
-- Lin Yun: the IP address need to be put into a configuration file, but hardcoded in a python file. In addition, the default address can be 127.0.0.1. Thus, we can assume that the client and the server are on the same machine.
-- Zhenfeng: I find out that as we currently run Frontend and Backend on the same location, we may directly use localhost instead of a specific IP address, will test it later
-```
-1. `server/server.py` [line 59](https://github.com/xianglinyang/DeepVisualInsight/blob/main/server/server.py), original line: `app.run(host="192.168.10.115")`
-
-2. `tensorboard/tensorboard/plugins/projector/vz_projector/data.ts` [line 423](https://github.com/xianglinyang/DeepVisualInsight/blob/main/tensorboard/tensorboard/plugins/projector/vz_projector/data.ts), original line:  `await fetch("http://192.168.10.115:5000/animation", {`
+On the machine you would like to launch the server, please check your local IP address. You may refer to [here](https://www.avg.com/en/signal/find-ip-address) for help. Then, please change the IP address in the file `tensorboard/tensorboard/plugins/projector/vz_projector/standalone_projector_config.json` to your own local IP address:
+1. `"serverIp": "xxx.xxx.xxx.xxx"` or `"serverIp": "localhost"`. By default, `"serverIp"` is `"localhost"`
 
 ## Launch the server
 On Windows OS, you may need to close the firewall.

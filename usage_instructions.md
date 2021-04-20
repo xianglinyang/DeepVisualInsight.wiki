@@ -7,37 +7,87 @@ Our design includes three parts, which are Tensorboard frontend (frontend), midd
 ```diff
 - Lin Yun: leave a source code scope
 ```
+### query parser
+```diff
+- Lin Yun: leave a source code scope
+```
 ## MMS
 ```python
 # init
 mms = MMS(content_path, model_structure, epoch_start, epoch_end, period, repr_num, class_num, classes, low_dims=2,
                  cmap="tab10", resolution=100, neurons=None, temporal=False, transfer_learning=True, batch_size=1000,
                  verbose=1, split=-1, advance_border_gen=False, attack_device="cpu")
-# get the encoder for the i-th epoch
+################### Trainer #####################
+################### Backend API #####################
+################### Evaluation Functions #####################
+################### Visualization #####################
+################### Case Studies Related #####################
+
+```
+### Visualization Model Trainer
+```python
+mms.data_preprocessing()
+mms.visualization_for_all()
+```
+### Backend APIs
+```python
+'''get autoencoder model'''
 encoder = mms.get_proj_model(epoch_id)
-# get the decoder for the i-th epoch
 decoder = mms.get_inv_model(epoch_id)
 
-# batch project data to low dim space
-'''
-batch project data to 2D space
-    :param data: numpy.ndarray
-    :param epoch_id:
-    :return: embedding numpy.ndarray
-'''
-embedding = batch_project(data, epoch_id)
 
+'''Dimension reduction'''
+embedding = mms.batch_project(data, epoch_id)
+embedding = mms.individual_project(data, epoch_id)
+recon = mms.batch_inverse(data, epoch_id)
+recon = mms.individual_inverse(data, epoch_id)
+
+'''tool'''
+result = mms.get_incorrect_predictions(epoch_id, data, targets)
+
+repr_data = mms.get_representation_data(epoch_id, data)
+repr_data = mms.get_epoch_train_repr_data(epoch_id)
+repr_data = mms.get_epoch_test_repr_data(epoch_id)
+labels = mms.get_epoch_train_labels(epoch_id)
+labels = mms.get_epoch_test_labels(epoch_id)
+
+pred = mms.get_pred(epoch_id, data)
+pred = mms.get_epoch_train_pred(epoch_id)
+pred = mms.get_epoch_test_pred(epoch_id)
+
+embedding = mms.batch_embedding(data, epoch_id)
+border_repr = mms.get_epoch_border_centers(epoch_id)
 ```
-### query parser
-```diff
-- Lin Yun: leave a source code scope
-```
-## Visualization Model Trainer
+### Evaluation Functions
 ```python
-# generate border points and get the high dimensional embeddings of all data
-mms.data_preprocessing()
-# train visualization model and save them in the predefine directory
-mms.visualization_for_all()
+'''project'''
+'''inverse'''
+'''subject model'''
+```
+### Case Studies Related
+```python
+```
+### Viualization 
+```python
+'''background'''
+grid, decision_view = mms.get_epoch_decision_view(epoch_id, resolution=-1)
+color = mms.get_standard_classes_color()
+
+'''generate diagram'''
+x_min, y_min, x_max, y_max = mms.get_epoch_plot_measures(epoch_id)
+
+# general setting
+mms._init_plot(is_for_frontend=False)
+mms.show(epoch_id)
+mms.savefig(epoch_id, path)
+
+# customized
+mms._customized_init()
+mms.customize_visualize(epoch_id, train_data, train_labels, test_data, test_labels, path, highlight_index)
+
+# active learning specific
+mms._al_visualize_init()
+mms.al_visualize(epoch_id, train_data, train_labels, path, highlight_index)
 ```
 ## Data Directory
 ```

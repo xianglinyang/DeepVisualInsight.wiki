@@ -70,8 +70,8 @@ val = mms.proj_boundary_perseverance_knn_train(epoch_id, n_neighbors=15)
 val = mms.proj_boundary_perseverance_knn_test(epoch_id, n_neighbors=15)
 
 # temporal preserving property
-val = mms.proj_boundary_perseverance_knn_train(epoch_id, n_neighbors=15)
-val = mms.proj_boundary_perseverance_knn_test(epoch_id, n_neighbors=15)
+val = mms.proj_temporal_perseverance_train(n_neighbors=15)
+val = mms.proj_temporal_perseverance_test(n_neighbors=15)
 
 '''inverse'''
 # prediction accuracy

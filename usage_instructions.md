@@ -168,14 +168,16 @@ This step is optional, as we have already put demo-version files under `server/d
 1. run `conda activate DVI_newest`
 2. run `python prepare_data.py`
 
-```diff
-- Lin Yun: please specify the following questions:
-- (1) what is the format of the model？
-- (2) what framework are we supporting now?
-- (3) whether there is any user interface to select the required dataset?
-- (4) Is there any parameters for prepare_data.py? how can we know which dataset to prepare?
-- Zhenfeng: will change the format of prepare_data.py to support a more general input case
-```
+For `prepare_data.py`, we are now supporting following arguments:
+* `--dir_path`: path to the dataset. Default value: `"/models/data/"`
+* `--dir_name`: dataset name. Default value: `"entropy"`
+* `--iteration_number`: number of iterations. Default value: `6`
+* `--resolution`: resolution for background. Default value: `200`
+
+Thus, the following line is equivalent to `python prepare_data.py`:<br />
+`python prepare_data.py --dir_path /models/data/ --dir_name entropy --iteration_number 6 --resolution 200`<br />
+<br />
+We now use the model named either `resnet18` or `ResNet18` inside the corresponding `model.py` file. It should be constructed by the Pytorch framework.
 
 ## Check your local IP address
 On the machine you would like to launch the server, please check your local IP address. You may refer to [here](https://www.avg.com/en/signal/find-ip-address) for help. Then, please change the IP address in the file `tensorboard/tensorboard/plugins/projector/vz_projector/standalone_projector_config.json` to your own local IP address:
@@ -196,7 +198,7 @@ To check if your server works normally, you may use another machine(e.g your pho
 ![switch DVI mode](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_DVI.png)<br />
 5. Input `Model Path` and `Visualization Data Path`. If you want to do online computation, please also switch the `Cache` button to yes and input `resolution`. Then click on Next button. <br />
 ![DVI input](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/DVI_input_entropy.png)<br />
-You may need wait for few second (or few minutes if you use online computation) for server side to retreive information. At this time, you may switch the color map. <br />
+You may need to wait for a few seconds (or few minutes if you use online computation) for server side to retrieve information. At this time, you may switch the color map. <br />
 ![switch color map](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_color_map.jpg)<br />
 Now you can enjoy DeepVisualInsight :)
 ![DVI](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/implementation.png)<br />

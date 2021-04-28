@@ -3,13 +3,15 @@ Our design includes three parts, which are Tensorboard frontend (frontend), midd
 
 ![Tool Design](https://github.com/xianglinyang/DeepVisualInsight/blob/main/doc/design.jpg)
 
-## Visualization Front
-```diff
-- Lin Yun: leave a source code scope
-```
-### query parser
-```diff
-- Lin Yun: leave a source code scope
+## query parser
+```typescript
+fetch("http://"+ip_address+":5000/animation", {
+        method: 'POST',
+        body: JSON.stringify({"cache": this.DVIUseCache, "path": this.DVIsubjectModelPath,  "iteration":iteration,
+              "resolution":this.DVIResolution, "data_path": this.DVIsubjectModelPath + '/data'}),
+        headers: headers,
+        mode: 'cors'
+      })
 ```
 ## MMS
 ```python

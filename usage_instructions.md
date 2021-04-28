@@ -168,7 +168,8 @@ Please check [`deepvisualinsight/requirement.txt`](https://github.com/xianglinya
 ## Prepare data for visualizing
 This step is optional, as we have already put demo-version files under `server/data`. 
 1. run `conda activate DVI_newest`
-2. run `python prepare_data.py`
+2. run `cd ~/DeepVisualInsight`
+3. run `python prepare_data.py`
 
 For `prepare_data.py`, we are now supporting following arguments:
 * `--dir_path`: path to the dataset. Default value: `"/models/data/"`
@@ -188,8 +189,9 @@ On the machine you would like to launch the server, please check your local IP a
 ## Launch the server
 On Windows OS, you may need to close the firewall.
 1. run `conda activate DVI_newest`
-2. run `cd server`
-3. run `python server.py`<br />
+2. run `cd ~/DeepVisualInsight`
+3. run `cd server`
+4. run `python server.py`<br />
 To check if your server works normally, you may use another machine(e.g your phone) that connects to the same Local Area Network, then try to open `http://xxx.xxx.xxx.xxx:5000/` where `xxx.xxx.xxx.xxx` is your local IP address. If successful, you can see a message `Index Page`
 
 ## Launch the frontend

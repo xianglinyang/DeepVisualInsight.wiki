@@ -153,8 +153,14 @@ data(input path)
 |   │   training_dataset_label.pth
 │   
 └───Testing_data
-    │   testing_dataset_data.pth
-    │   testing_dataset_label.pth
+│   │   testing_dataset_data.pth
+│   │   testing_dataset_label.pth
+│
+└───data
+|   │   training_dataset_data.pth
+|   │   training_dataset_label.pth
+|   │   testing_dataset_data.pth
+|   │   testing_dataset_label.pth
 ```
 
 ## Environment requirement

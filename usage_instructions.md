@@ -180,12 +180,14 @@ This step is optional, as we have already put demo-version files under `server/d
 For `prepare_data.py`, we are now supporting following arguments:
 * `--dir_path`: path to the dataset. Default value: `"/models/data/"`
 * `--dir_name`: dataset name. Default value: `"entropy"`
-* `--iteration_number`: number of iterations. Default value: `6`
+* `--iteration_start`: iteration starting point. Default value: `1`
+* `--iteration_end`: iteration ending point. Default value: `10`
+* `--iteration_period`: iteration period. Default value: `1`
 * `--resolution`: resolution for background. Default value: `200`
 * `--method`: training method(normal/active_learning/noisy). Default value: `active_learning`
 
 Thus, the following line is equivalent to `python prepare_data.py`:<br />
-`python prepare_data.py --dir_path /models/data/ --dir_name entropy --iteration_number 6 --resolution 200 --method active_learning`<br />
+`python prepare_data.py --dir_path /models/data/ --dir_name entropy --iteration_start 1 --iteration_end 10 --iteration_period 1 --resolution 200 --method active_learning`<br />
 <br />
 We now use the model named either `resnet18` or `ResNet18` inside the corresponding `model.py` file. It should be constructed by the Pytorch framework.
 

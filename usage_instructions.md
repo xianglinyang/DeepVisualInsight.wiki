@@ -15,7 +15,7 @@ This step is optional, as we have already put demo-version files under `server/d
 3. run `python prepare_data.py`
 
 For `prepare_data.py`, we are now supporting following arguments:
-* `--dir_path`: path to the dataset. Default value: `"/models/data/"`
+* `--dir_path`: path to the dataset. Default value: `"/models/data/entropy"`
 * `--dir_name`: dataset name. Default value: `"entropy"`
 * `--iteration_start`: iteration starting point. Default value: `1`
 * `--iteration_end`: iteration ending point. Default value: `10`

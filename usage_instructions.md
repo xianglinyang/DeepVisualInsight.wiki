@@ -42,7 +42,9 @@ To check if your server works normally, you may use another machine(e.g your pho
 ## Launch the frontend
 1. run `cd ~/DeepVisualInsight/tensorboard`
 2. run `bazel run tensorboard/plugins/projector/vz_projector:standalone`. You may take several minutes at the first time.
-3. Open `http://localhost:6006/standalone.html`.
+3. Open `http://localhost:6006/standalone.html`.  
+`http://localhost:6006/standalone.html?config=https://gist.githubusercontent.com/hzf1174/3a7e85af7d09ebdfafac3d4d3ba5e71f/raw/5bed5b244117fe2df1b82865deaf68423742cafa/config.json`. 
+config is for sprite images, we should fix this in the future.
 4. May wait few seconds for computing PCA. Then switch to DVI mode.<br />
 ![switch DVI mode](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_DVI.png)<br />
 5. Input `Model Path` and `Visualization Data Path`. If you want to do online computation, please also switch the `Cache` button to yes and input `resolution`. Then click on Next button. <br />

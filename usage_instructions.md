@@ -25,7 +25,8 @@ For `prepare_data.py`, we are now supporting following arguments:
 Thus, the following line is equivalent to `python prepare_data.py`:<br />
 `python prepare_data.py --dir_path /models/data/net/dataset/ --iteration_start 1 --iteration_end 10 --iteration_period 1 --resolution 200 --method active_learning`<br />
 <br />
-We now use the model named either `resnet18` or `ResNet18` inside the corresponding `model.py` file. It should be constructed by the Pytorch framework.
+We now use the model named either `resnet18` or `ResNet18` inside the corresponding `model.py` file. It should be constructed by the Pytorch framework.  
+This step cache your data under the server directory, so it can speed up your DVI when visualizing your task model. Please note that set your working dir to be `DeepVisualInsigh` when running the python script.
 
 ## Check your local IP address
 On the machine you would like to launch the server, please check your local IP address. You may refer to [here](https://www.avg.com/en/signal/find-ip-address) for help. Then, please change the IP address in the file `tensorboard/tensorboard/plugins/projector/vz_projector/standalone_projector_config.json` to your own local IP address:

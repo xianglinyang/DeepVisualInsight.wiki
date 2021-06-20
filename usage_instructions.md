@@ -72,4 +72,16 @@ The following hyperparameters control the result of our tools.
 |```encoder```| Dimension Reduction network |
 |```decoder```|...|
 
+## inspector panel
+Search by metadata field
+| Field | type | predicate |
+|---|---|---|
+| type | str | "train", "test", "unlabel" |
+| new_selection | int | iteration |
+| prediction | str | "T", "W" |
+| label | str | label name |
+| uncertainty | int | ranking |
+| diversity | int | ranking |
+| tot | int | ranking | 
+
 

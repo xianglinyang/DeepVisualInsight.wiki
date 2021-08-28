@@ -32,6 +32,7 @@ mms = MMS(content_path, model_structure, epoch_start, epoch_end, period, repr_nu
 ```python
 mms.data_preprocessing()
 mms.visualization_for_all()
+mms.save_evaluation()
 ```
 ### Backend APIs
 ```python

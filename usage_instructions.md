@@ -30,14 +30,12 @@ To check if your server works normally, you may use another machine(e.g your pho
 2. run `bazel run tensorboard/plugins/projector/vz_projector:standalone`. You may take several minutes at the first time.
 3. Open `http://localhost:6006/standalone.html`.  
 `http://localhost:6006/standalone.html`. 
-4. May wait few seconds for launching. Then switch to DVI mode.<br />
-![switch DVI mode](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_DVI.png)<br />
-5. Input `Model Path` and `Visualization Data Path`. If you want to do online computation, please also switch the `Cache` button to yes and input `resolution`. Then click on Next button. <br />
-![DVI input](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/DVI_input_entropy.png)<br />
+4. May wait few seconds for launching. Then Input `Model Path`and input `resolution`. Then click on Next button. <br />
+![DVI input](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/DVI_input_cifar10.png)<br />
 You may need to wait for a few seconds (or few minutes if you use online computation) for server side to retrieve information. At this time, you may switch the color map. <br />
 ![switch color map](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/switch_color_map.jpg)<br />
 Now you can enjoy DeepVisualInsight :)
-![DVI](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/implementation.png)<br />
+![DVI](https://raw.githubusercontent.com/xianglinyang/DeepVisualInsight/main/wiki_demo_image/implementation_ver2.png)<br />
 ## Filtering
 We support keywords below. If you input multiple keywords, they are considered to be combined by an `and` operation.
 * label: (support multi choice)

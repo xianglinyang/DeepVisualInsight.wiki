@@ -100,6 +100,11 @@ accu = mms.testing_accu(epoch_id)
 ```
 ### Case Studies Related
 ```python
+'''schema'''
+df = mms.subject_model_table()
+df = mms.vis_model_table()
+df = mms.sample_table()
+
 '''active learning'''
 idxs = mms.get_new_index(epoch_id)
 idxs = mms.get_epoch_index(epoch_id)
